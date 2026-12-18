@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+prometheus-client
+python-json-logger
+httpx
+pytest
