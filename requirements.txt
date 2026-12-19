@@ -1,6 +1,8 @@
 fastapi
 uvicorn[standard]
 prometheus-client
-python-json-logger
-httpx
-pytest
+python-json-logger>=4,<5
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+opentelemetry-instrumentation-fastapi

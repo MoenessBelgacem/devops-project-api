@@ -1,0 +1,13 @@
+.venv
+.git
+__pycache__
+tests
+.pytest_cache
+.github
+docs
+k8s
+monitoring
+scripts
+*.py[cod]
+.env
+.env.*
