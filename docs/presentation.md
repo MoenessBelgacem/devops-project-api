@@ -2,6 +2,8 @@
 
 Support oral suggéré : 5 à 7 minutes. Chaque section correspond à une diapositive.
 
+Le support visuel modifiable en 8 diapositives est disponible dans le document de présentation créé dans ChatGPT Spaces. Exportez-le en PPTX ou PDF depuis l'interface avant de le déposer avec le rendu. Ce fichier Markdown sert de notes orales et de plan de secours.
+
 ## 1. Titre et objectif
 
 **Projet DevOps : API de gestion de tâches**
@@ -43,6 +45,7 @@ Client → FastAPI → tâches en mémoire
 
 - SAST : Bandit analyse le code Python.
 - DAST : OWASP ZAP Baseline examine l'API en cours d'exécution.
+- Résultat du scan réalisé : 0 échec, 59 contrôles réussis, 9 avertissements.
 - Exécution non-root, sondes de santé, limites de ressources et filesystem en lecture seule dans Kubernetes.
 
 À dire : ces contrôles réduisent les erreurs fréquentes, mais ne remplacent pas une revue de sécurité complète.

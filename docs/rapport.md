@@ -22,6 +22,16 @@ Les logs de requête sont structurés en JSON sur la sortie standard et incluent
 
 ## Résultat et limites
 
-Le dépôt contient le code de l'API, sa suite de tests, les images et services Compose, les workflows CI/CD et DAST, les configurations d'observabilité, les manifests Kubernetes, des scripts de déploiement, ce rapport et un support de présentation. Les étapes automatisées sont décrites dans le README afin de rendre le projet reproductible.
+Le dépôt contient le code de l'API, sa suite de tests, les images et services Compose, les workflows CI/CD et DAST, les configurations d'observabilité, les manifests Kubernetes, des scripts de déploiement, ce rapport en Markdown et Word, une version PDF prête à remettre et un support de présentation en 8 diapositives. Les étapes automatisées sont décrites dans le README afin de rendre le projet reproductible.
+
+### Vérifications réalisées
+
+- Tests unitaires : 5 réussis.
+- Bandit : aucune alerte de niveau moyen ou élevé avec `bandit -r app -ll`.
+- OWASP ZAP Baseline : 59 contrôles réussis, 9 avertissements et 0 échec. Les avertissements portent principalement sur des en-têtes HTTP et l'exposition de la documentation Swagger; ils sont à considérer dans le contexte de cette API de démonstration.
+- Déploiement Minikube : les pods de l'API, Prometheus, Grafana et Jaeger ont tous été observés à l'état prêt (`1/1`).
+- CI GitHub Actions : les jobs de tests et de build Docker ont réussi sur la pull request; le job DAST a également réussi.
+
+La publication Docker Hub n'a pas été exécutée : les secrets `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` ne sont pas configurés dans le dépôt. Après leur ajout dans **Settings → Secrets and variables → Actions**, un push sur `main` publiera `latest` et le SHA du commit. Le déploiement Minikube reste une opération locale documentée dans ce dépôt.
 
 Les tâches ne sont pas persistées et l'API n'a pas d'authentification; il s'agit d'une démonstration destinée à un environnement local. Les identifiants Grafana de démonstration doivent être changés avant toute exposition. Une suite possible serait d'ajouter une base de données, une authentification et un cluster distant avec une stratégie de secrets et de déploiement dédiée.

@@ -123,7 +123,20 @@ monitoring/                  configuration Prometheus et Grafana
 scripts/                     déploiement et retrait Minikube
 docs/rapport.md              rapport de synthèse
 docs/presentation.md         support de présentation en 8 diapositives
+docs/rapport.docx            rapport final modifiable
+output/pdf/rapport.pdf       rapport final prêt à imprimer
+docs/assets/                 visuel de couverture du support
 ```
+
+Le support visuel modifiable en 8 diapositives est également disponible dans le document de présentation lié à cette conversation Codex; exportez-le en PowerPoint ou en PDF depuis l'interface de présentation pour le joindre à votre rendu. `docs/presentation.md` contient le plan oral correspondant.
+
+## Résultats vérifiés
+
+- Tests unitaires : 5 réussis.
+- Bandit : aucune alerte de gravité moyenne ou élevée (`-ll`).
+- OWASP ZAP Baseline : 0 échec, 59 contrôles réussis et 9 avertissements à examiner. Les avertissements signalent surtout des en-têtes HTTP et la documentation Swagger; le scan ne prouve pas l'absence de vulnérabilités.
+- Minikube : API, Prometheus, Grafana et Jaeger vérifiés prêts (4 pods `1/1`).
+- Publication Docker Hub : le workflow est prêt, mais nécessite `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` dans les secrets GitHub du dépôt.
 
 ## Limites connues
 
