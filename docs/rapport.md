@@ -30,8 +30,8 @@ Le dépôt contient le code de l'API, sa suite de tests, les images et services 
 - Bandit : aucune alerte de niveau moyen ou élevé avec `bandit -r app -ll`.
 - OWASP ZAP Baseline : 59 contrôles réussis, 9 avertissements et 0 échec. Les avertissements portent principalement sur des en-têtes HTTP et l'exposition de la documentation Swagger; ils sont à considérer dans le contexte de cette API de démonstration.
 - Déploiement Minikube : les pods de l'API, Prometheus, Grafana et Jaeger ont tous été observés à l'état prêt (`1/1`).
-- CI GitHub Actions : les jobs de tests et de build Docker ont réussi sur la pull request; le job DAST a également réussi.
+- CI GitHub Actions : tests, build Docker, publication Docker Hub et DAST ont réussi. Le workflow a publié `moeness2003/devops-project-api:latest` et `moeness2003/devops-project-api:4e5bef3129379ee464134a9f59a9e06889fe0d64`.
 
-La publication Docker Hub n'a pas été exécutée : les secrets `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` ne sont pas configurés dans le dépôt. Après leur ajout dans **Settings → Secrets and variables → Actions**, un push sur `main` publiera `latest` et le SHA du commit. Le déploiement Minikube reste une opération locale documentée dans ce dépôt.
+La publication a été effectuée par GitHub Actions après configuration des secrets Docker Hub dans le dépôt. Le workflow utilise ces secrets uniquement au moment de la publication; ils ne sont pas stockés dans les fichiers du projet. Pour que les prochains pushs sur `main` publient aussi une image, un identifiant et un token Docker Hub valides doivent rester configurés dans GitHub Actions. Le déploiement Minikube reste une opération locale documentée dans ce dépôt.
 
 Les tâches ne sont pas persistées et l'API n'a pas d'authentification; il s'agit d'une démonstration destinée à un environnement local. Les identifiants Grafana de démonstration doivent être changés avant toute exposition. Une suite possible serait d'ajouter une base de données, une authentification et un cluster distant avec une stratégie de secrets et de déploiement dédiée.

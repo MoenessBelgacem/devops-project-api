@@ -136,7 +136,7 @@ Le support visuel modifiable en 8 diapositives est également disponible dans le
 - Bandit : aucune alerte de gravité moyenne ou élevée (`-ll`).
 - OWASP ZAP Baseline : 0 échec, 59 contrôles réussis et 9 avertissements à examiner. Les avertissements signalent surtout des en-têtes HTTP et la documentation Swagger; le scan ne prouve pas l'absence de vulnérabilités.
 - Minikube : API, Prometheus, Grafana et Jaeger vérifiés prêts (4 pods `1/1`).
-- Publication Docker Hub : le workflow est prêt, mais nécessite `DOCKERHUB_USERNAME` et `DOCKERHUB_TOKEN` dans les secrets GitHub du dépôt.
+- Docker Hub : l'image `moeness2003/devops-project-api` a été publiée avec les tags `latest` et `4e5bef3129379ee464134a9f59a9e06889fe0d64`. Pour publier les prochains commits de `main`, les secrets Docker Hub doivent rester disponibles dans GitHub Actions.
 
 ## Limites connues
 
